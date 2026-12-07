@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fa">
+  <meta name="description" content="A local encrypted password vault stored in a QR code.">
+  <title>QR AES Vault</title>
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">LOCAL ENCRYPTED VAULT</p>
+        <h1>QR AES Vault</h1>
+        <p class="lede">Store account passwords and notes in an encrypted QR code.</p>
+      </div>
+      <span class="runtime-badge">WebAssembly</span>
+    </header>
+
+    <div id="status" class="status hidden" role="status" aria-live="polite"></div>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div><h2>Vault data</h2><p>Changes stay in this browser until you export a QR code.</p></div>
+        <span id="account-count" class="count">0 accounts</span>
+      </div>
+      <form id="entry-form" class="entry-form">
+        <label>Account<input id="account" autocomplete="off" placeholder="Account name" required></label>
+        <label>Password<input id="entry-password" type="password" autocomplete="new-password" placeholder="Password"></label>
+        <label>Note<input id="entry-note" type="password" autocomplete="off" placeholder="Note"></label>
+        <button class="button primary" type="submit">Add / Update account</button>
+      </form>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>No</th><th>Account</th><th>Password</th><th>Note</th><th></th></tr></thead>
+          <tbody id="account-rows"></tbody>
+        </table>
+        <p id="empty-state" class="empty-state">No data</p>
+      </div>
+      <label class="reveal"><input id="reveal-secrets" type="checkbox"> Reveal passwords and notes on screen</label>
+    </section>
+
+    <div class="columns">
+      <section class="panel">
+        <div class="panel-heading"><div><h2>Export QR</h2><p>Encrypt data and create a QR link to this web app.</p></div></div>
+        <p class="target-url">QR target URL: <code id="target-url"></code></p>
+        <label class="field">Main password<input id="export-password" type="password" autocomplete="new-password" placeholder="Main password"></label>
+        <button id="export-button" class="button primary" type="button" disabled>Export QR</button>
+        <div id="qr-result" class="qr-result hidden">
+          <div id="qr-canvas" class="qr-canvas" aria-label="Encrypted vault QR code"></div>
+          <button id="download-button" class="button secondary" type="button">Download vault.png</button>
+          <p class="hint">Keep the main password separate from the QR image.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading"><div><h2>Import &amp; Decode QR</h2><p>Open a QR link, select an image, or paste its content.</p></div></div>
+        <label class="field">QR image<input id="qr-file" type="file" accept="image/png,image/jpeg,image/bmp"></label>
+        <label class="field">QR content or web URL<textarea id="qr-content" rows="3" placeholder="Paste a QR URL or encrypted QR content"></textarea></label>
+        <label class="field">Main password<input id="import-password" type="password" autocomplete="current-password" placeholder="Main password"></label>
+        <button id="import-button" class="button primary" type="button" disabled>Decrypt and import</button>
+      </section>
+    </div>
+
+    <footer>Vault content is encrypted and processed locally. No account data is sent to the host.</footer>
+  </main>
+
+  <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" referrerpolicy="no-referrer"></script> -->
+  <script src="./qrcode.min.js" referrerpolicy="no-referrer"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
